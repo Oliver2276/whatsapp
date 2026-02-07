@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulación de Llamada Responsive</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .phone {
+    background: #111;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    width: 90%;
+    max-width: 400px;
+  }
+  h1 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+  }
+  p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    word-break: break-word;
+  }
+  button {
+    padding: 15px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+    width: 45%;
+  }
+  .call {
+    background: #16a34a;
+    color: #fff;
+  }
+  .hangup {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  @media (max-width: 500px) {
+    button {
+      width: 90%;
+      margin: 10px 0;
+    }
+    h1 {
+      font-size: 1.2rem;
+    }
+    p {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <h1>📞 Simulación de Llamada</h1>
+  <p id="status">Presioná "Llamar" para iniciar la llamada a +54 9 11 2704-1034</p>
+  <button class="call" onclick="startCall()">Llamar</button>
+  <button class="hangup" onclick="endCall()">Colgar</button>
+</div>
+
+<audio id="ringtone" loop>
+  <source src="https://www.soundjay.com/phone/telephone-ring-01a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const status = document.getElementById('status');
+const ringtone = document.getElementById('ringtone');
+
+function startCall() {
+  status.textContent = "Llamando a +54 9 11 2704-1034...";
+  ringtone.play();
+  // Vibración en celular (si el navegador lo permite)
+  if (navigator.vibrate) {
+    navigator.vibrate([500, 200, 500]); // patrón de vibración
+  }
+}
+
+function endCall() {
+  status.textContent = "Llamada finalizada.";
+  ringtone.pause();
+  ringtone.currentTime = 0;
+  // Detener vibración
+  if (navigator.vibrate) {
+    navigator.vibrate(0);
+  }
+}
+</script>
+
+</body>
+</html>
